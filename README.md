@@ -70,6 +70,7 @@ QueryMoat is listed on [Glama](https://glama.ai/mcp/servers/heysidhant/querymoat
 
 - 🐛 **Found a bug?** [Report it](https://github.com/heysidhant/querymoat/issues/new?template=bug_report.yml)
 - 💡 **Want a feature?** [Request it](https://github.com/heysidhant/querymoat/issues/new?template=feature_request.yml)
+- 📣 **Release news?** Follow [@heysidhant on X](https://x.com/heysidhant)
 - ⭐ **Want Pro early?** [Join the waitlist](https://github.com/heysidhant/querymoat/issues/1)
 
 ## License
