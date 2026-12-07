@@ -71,7 +71,7 @@ QueryMoat is listed on [Glama](https://glama.ai/mcp/servers/heysidhant/querymoat
 - 🐛 **Found a bug?** [Report it](https://github.com/heysidhant/querymoat/issues/new?template=bug_report.yml)
 - 💡 **Want a feature?** [Request it](https://github.com/heysidhant/querymoat/issues/new?template=feature_request.yml)
 - 📣 **Release news?** Follow [@heysidhant on X](https://x.com/heysidhant)
-- ⭐ **Want Pro early?** [Join the waitlist](https://github.com/heysidhant/querymoat/issues/1)
+- ⭐ **Want Pro?** Write approval, data masking and the audit log: [$4.99 once until 31 December](https://querymoat.com/#pricing), then $14.99
 
 ## License
 
