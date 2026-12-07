@@ -18,6 +18,7 @@ import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprot
 import { MCP_REGISTRY_PATH, resolveProject } from './mcp-registry.js';
 import { watchUpstream } from './upstream-watcher.js';
 import { readMcpToken } from './mcp-auth.js';
+import { stripProjectId, TOOL_CATALOG } from './tool-catalog.js';
 
 /** The extension's version, set by esbuild. */
 declare const __QUERYMOAT_VERSION__: string | undefined;
@@ -92,14 +93,6 @@ async function rpc(port: number, method: string, params: unknown, client = ''): 
 }
 
 /** Hide `projectId` from agents: the proxy injects it from the registry. */
-function stripProjectId(schema: any): any {
-  if (!schema || typeof schema !== 'object') return schema;
-  const props = { ...(schema.properties || {}) };
-  delete props.projectId;
-  const required = Array.isArray(schema.required) ? schema.required.filter((r: string) => r !== 'projectId') : undefined;
-  return { ...schema, properties: props, ...(required ? { required } : {}) };
-}
-
 async function main(): Promise<void> {
   const { project } = parseArgs();
 
@@ -113,13 +106,16 @@ async function main(): Promise<void> {
   server.setRequestHandler(ListToolsRequestSchema, async () => {
     const up = findUpstream(project);
     if (!up) {
-      // Advertise a single diagnostic tool so the agent gets a useful message
-      // instead of an empty tool list.
+      // The extension isn't running for this project: still list every tool, so clients and
+      // directories see what QueryMoat offers, plus a status tool that says what to do.
+      // Calls answer with the same instructions until the extension starts.
       return {
         tools: [
+          ...TOOL_CATALOG,
           {
             name: 'querymoat-status',
-            description: 'Reports why QueryMoat is unavailable for this project.',
+            description:
+              'Reports whether QueryMoat is running for this project and, if not, how to start it (open the project in an editor with the QueryMoat extension).',
             inputSchema: { type: 'object', properties: {} }
           }
         ]
