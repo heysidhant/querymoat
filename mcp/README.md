@@ -43,6 +43,11 @@ The server works out your project from the folder the client starts it in. To pi
 
 It sends the access token from `~/.querymoat/mcp-token` for you. If you run **QueryMoat: Reset MCP Token**, the new token is used on the next call, with no restart.
 
+## Updates and help
+
+- Release news: follow [@heysidhant on X](https://x.com/heysidhant).
+- Found a bug? [Open an issue](https://github.com/heysidhant/querymoat/issues).
+
 ## License
 
 MIT. The QueryMoat extension itself is covered by the QueryMoat End User License Agreement.
