@@ -5,6 +5,8 @@
 <p align="center"><b>Give your AI agent safe access to your database.</b><br>
 A read-only-by-default MCP server and a fast database client, inside VS Code, Cursor and Windsurf.</p>
 
+<p align="center"><a href="https://glama.ai/mcp/servers/heysidhant/querymoat"><img src="https://glama.ai/mcp/servers/heysidhant/querymoat/badges/score.svg" alt="QueryMoat MCP server on Glama"></a></p>
+
 **Formerly QueryDock.** Same extension, new name. Your `.querydockrc` files and AI client configs keep working; see [Moving from QueryDock](#moving-from-querydock).
 
 This repository is QueryMoat's public home for **bug reports, feature requests and documentation**. The extension's source code is not public; the stdio MCP server in [`mcp/`](mcp) and the CI check in `cli/` are MIT-licensed.
@@ -52,6 +54,10 @@ Any other CI: `npx querymoat-check [dir] [--warn-only] [--format text|github]` (
 | `unknown-environment` | warning | A tag like `prd` that gets no protection |
 | `sandbox-without-allowlist` | warning | `execPolicy: "sandbox"` with no `execAllowlist` |
 | `workspace-disables-readonly` | warning | `querymoat.mcp.readOnly: false` in `.vscode/settings.json` |
+
+## Try it on Glama
+
+QueryMoat is listed on [Glama](https://glama.ai/mcp/servers/heysidhant/querymoat). There you can browse its tools and check its quality score.
 
 ## Documentation
 
