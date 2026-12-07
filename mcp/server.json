@@ -1,0 +1,32 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.querymoat/querymoat",
+  "title": "QueryMoat",
+  "description": "Read-only database access for agents: Postgres, MySQL, SQLite, SQL Server. Masking, write approval.",
+  "repository": {
+    "url": "https://github.com/heysidhant/querymoat",
+    "source": "github"
+  },
+  "version": "1.0.1",
+  "websiteUrl": "https://querymoat.com/",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "querymoat-mcp",
+      "version": "1.0.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "QUERYMOAT_PROJECT",
+          "description": "Project folder open in your editor with QueryMoat. Defaults to the agent's working directory.",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

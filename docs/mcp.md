@@ -22,6 +22,8 @@ QueryMoat installs a small stdio MCP server at `~/.querymoat/mcp-server.js` and 
 claude mcp add --transport stdio querymoat node ~/.querymoat/mcp-server.js
 ```
 
+The same server is on npm as [`querymoat-mcp`](https://www.npmjs.com/package/querymoat-mcp) and in the official MCP Registry as `com.querymoat/querymoat`, so clients that install from the registry can use `npx -y querymoat-mcp` instead of the path. It still needs the extension running for your project.
+
 ### Cursor, VS Code, Windsurf, Claude Desktop
 
 Add this to `.cursor/mcp.json`, `.mcp.json`, Windsurf's `mcp_config.json` or `claude_desktop_config.json`. JSON configs don't expand `~`, so use your full home path (on Windows, `C:\\Users\\<you>\\.querymoat\\mcp-server.js`):
@@ -44,8 +46,11 @@ The server finds your project from the directory the client starts it in. To poi
 Clients that support Streamable HTTP can connect directly while the editor is open:
 
 ```json
-{ "mcpServers": { "querymoat": { "type": "http", "url": "http://127.0.0.1:42100/mcp" } } }
+{ "mcpServers": { "querymoat": { "type": "http", "url": "http://127.0.0.1:42100/mcp",
+  "headers": { "Authorization": "Bearer <token from ~/.querymoat/mcp-token>" } } } }
 ```
+
+The copied snippet fills in the token. Keep it out of files you commit.
 
 The port starts at `42100`; if it is taken, QueryMoat uses the next free port. The dashboard shows the one in use.
 

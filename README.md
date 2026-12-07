@@ -7,12 +7,13 @@ A read-only-by-default MCP server and a fast database client, inside VS Code, Cu
 
 **Formerly QueryDock.** Same extension, new name. Your `.querydockrc` files and AI client configs keep working; see [Moving from QueryDock](#moving-from-querydock).
 
-This repository is QueryMoat's public home for **bug reports, feature requests and documentation**. The extension's source code is not public.
+This repository is QueryMoat's public home for **bug reports, feature requests and documentation**. The extension's source code is not public; the stdio MCP server in [`mcp/`](mcp) and the CI check in `cli/` are MIT-licensed.
 
 ## Install
 
 - **VS Code:** [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=querymoat.querymoat), or search "QueryMoat" in the Extensions view.
 - **Cursor, Windsurf, VSCodium:** [Open VSX](https://open-vsx.org/extension/querymoat/querymoat), or search "QueryMoat" in the Extensions view.
+- **MCP server for your agent:** `npx -y querymoat-mcp` ([npm](https://www.npmjs.com/package/querymoat-mcp), [source](mcp), listed in the official MCP Registry as `com.querymoat/querymoat`). It needs the extension running for your project.
 
 ## What it does
 
@@ -67,4 +68,4 @@ Any other CI: `npx querymoat-check [dir] [--warn-only] [--format text|github]` (
 
 ## License
 
-QueryMoat is free to use, including at work, under the [QueryMoat End User License Agreement](LICENSE). The `querymoat-check` CLI is MIT-licensed.
+QueryMoat is free to use, including at work, under the [QueryMoat End User License Agreement](LICENSE). The `querymoat-check` CLI and the `querymoat-mcp` server are MIT-licensed.

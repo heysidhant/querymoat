@@ -1,0 +1,52 @@
+{
+  "name": "querymoat-mcp",
+  "version": "1.0.1",
+  "mcpName": "com.querymoat/querymoat",
+  "description": "Safe database access for AI agents: QueryMoat's stdio MCP server. Read-only by default, with masking and write approval. Needs the QueryMoat extension in VS Code, Cursor or Windsurf.",
+  "bin": {
+    "querymoat-mcp": "dist/querymoat-mcp.js"
+  },
+  "files": [
+    "dist/querymoat-mcp.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "esbuild src/standalone-server.ts --bundle --platform=node --target=node20 --format=cjs --banner:js='#!/usr/bin/env node' --define:__QUERYMOAT_VERSION__='\"1.0.1\"' --outfile=dist/querymoat-mcp.js",
+    "start": "node dist/querymoat-mcp.js"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model context protocol",
+    "database",
+    "postgresql",
+    "mysql",
+    "sqlite",
+    "sql server",
+    "claude code",
+    "cursor",
+    "read-only",
+    "querymoat"
+  ],
+  "homepage": "https://querymoat.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/heysidhant/querymoat.git"
+  },
+  "bugs": {
+    "url": "https://github.com/heysidhant/querymoat/issues"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.6.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.3",
+    "@types/node": "^20.17.19"
+  }
+}
