@@ -116,7 +116,8 @@ async function main(): Promise<void> {
             name: 'querymoat-status',
             description:
               'Reports whether QueryMoat is running for this project and, if not, how to start it (open the project in an editor with the QueryMoat extension).',
-            inputSchema: { type: 'object', properties: {} }
+            inputSchema: { type: 'object', properties: {} },
+            annotations: { title: 'QueryMoat status', readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
           }
         ]
       };

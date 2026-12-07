@@ -2,191 +2,274 @@
 export const TOOL_CATALOG_DATA = [
   {
     "name": "get-database-info",
-    "description": "Returns high-level metadata (engine type, name, host, version) for the current project database.",
+    "description": "Describes the database this project's tools work on: connectionId, name, engine (postgres, mysql, mariadb, sqlite or mssql), environment, server version, database name, and whether it is read-only and why. Call it first to learn which database you are on and which SQL dialect to write. Use get-database-type instead when you only need the engine. Read-only: it connects to check the server version and changes nothing.",
     "inputSchema": {
       "type": "object",
       "properties": {
         "connectionId": {
           "type": "string",
-          "description": "Optional specific connection ID"
+          "description": "QueryMoat connection ID, as get-database-info returns it. Omit it to use this project's database; it is only needed when the project has more than one connection."
         }
       },
       "required": []
+    },
+    "annotations": {
+      "title": "Database info",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
     }
   },
   {
     "name": "get-database-type",
-    "description": "Returns the dialect/engine type of the project database (e.g. postgres, mysql, sqlite).",
+    "description": "Returns only the engine of the project's database as { type }, one of postgres, mysql, mariadb, sqlite or mssql, so you can write SQL in the right dialect. It reads QueryMoat's settings and does not contact the database, so it is the cheapest check. Use get-database-info when you also need the version, environment or read-only status. Read-only.",
     "inputSchema": {
       "type": "object",
       "properties": {
         "connectionId": {
-          "type": "string"
+          "type": "string",
+          "description": "QueryMoat connection ID, as get-database-info returns it. Omit it to use this project's database; it is only needed when the project has more than one connection."
         }
       },
       "required": []
+    },
+    "annotations": {
+      "title": "Database engine",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
     }
   },
   {
     "name": "get-databases",
-    "description": "Lists all available databases for the active connection.",
+    "description": "Lists the databases on the server behind the project's connection. Use it to see what exists on the server; use get-schemas for the namespaces inside the current database and get-tables for its tables. Read-only: it changes nothing.",
     "inputSchema": {
       "type": "object",
       "properties": {
         "connectionId": {
-          "type": "string"
+          "type": "string",
+          "description": "QueryMoat connection ID, as get-database-info returns it. Omit it to use this project's database; it is only needed when the project has more than one connection."
         }
       },
       "required": []
+    },
+    "annotations": {
+      "title": "List databases",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
     }
   },
   {
     "name": "get-schemas",
-    "description": "Lists schemas available in the active database.",
+    "description": "Lists the schemas (namespaces) in the project's database, such as public in PostgreSQL or dbo in SQL Server. Use it when tables may live outside the default schema, then pass the name as `schema` to get-tables and the other table tools. Use get-databases for other databases on the server. Read-only: it changes nothing.",
     "inputSchema": {
       "type": "object",
       "properties": {
         "connectionId": {
-          "type": "string"
+          "type": "string",
+          "description": "QueryMoat connection ID, as get-database-info returns it. Omit it to use this project's database; it is only needed when the project has more than one connection."
         }
       },
       "required": []
+    },
+    "annotations": {
+      "title": "List schemas",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
     }
   },
   {
     "name": "get-tables",
-    "description": "Lists all tables and views available in the schema.",
+    "description": "Lists the tables and views in one schema, each with its name, schema, type (table or view) and, when the database reports it, an approximate row count. Start here to find table names before calling get-table-schema, get-table-rows or run-query. Tables hidden by the project's QueryMoat privacy rules are left out. Read-only: it changes nothing.",
     "inputSchema": {
       "type": "object",
       "properties": {
         "connectionId": {
-          "type": "string"
+          "type": "string",
+          "description": "QueryMoat connection ID, as get-database-info returns it. Omit it to use this project's database; it is only needed when the project has more than one connection."
         },
         "schema": {
           "type": "string",
-          "description": "Optional schema name (e.g. public)"
+          "description": "Schema to list, such as public. Omit it to use the connection's default schema."
         }
       },
       "required": []
+    },
+    "annotations": {
+      "title": "List tables",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
     }
   },
   {
     "name": "get-table-schema",
-    "description": "Returns comprehensive schema details for a table including columns, types, nullability, primary keys, and foreign keys, plus the `engine` whose SQL dialect queries must use.",
+    "description": "Describes one table: each column with its type, nullability, default and key flags, plus the primary key, indexes, foreign keys and `engine`, the SQL dialect to write queries in. Call it before writing SQL against a table. Columns hidden by privacy rules are left out and masked ones are marked `masked: true`; a hidden table is refused. Use get-indexes or get-foreign-keys when you need only those. Read-only: it changes nothing.",
     "inputSchema": {
       "type": "object",
       "properties": {
         "table": {
           "type": "string",
-          "description": "Table name"
+          "description": "Table name exactly as get-tables lists it, without a schema prefix (use `schema` for that)."
         },
         "schema": {
           "type": "string",
-          "description": "Optional schema"
+          "description": "Schema (namespace) the table is in, such as public in PostgreSQL or dbo in SQL Server. Omit it to use the connection's default schema."
         },
         "connectionId": {
-          "type": "string"
+          "type": "string",
+          "description": "QueryMoat connection ID, as get-database-info returns it. Omit it to use this project's database; it is only needed when the project has more than one connection."
         }
       },
       "required": [
         "table"
       ]
+    },
+    "annotations": {
+      "title": "Describe table",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
     }
   },
   {
     "name": "get-indexes",
-    "description": "Lists all indexes for the given table.",
+    "description": "Lists the indexes on one table: name, columns in order, and whether each is unique or the primary key. Use it to check that a WHERE or JOIN can use an index before running a heavy query with run-query. Indexes on hidden columns are left out and a hidden table is refused. Read-only: it changes nothing.",
     "inputSchema": {
       "type": "object",
       "properties": {
         "table": {
-          "type": "string"
+          "type": "string",
+          "description": "Table name exactly as get-tables lists it, without a schema prefix (use `schema` for that)."
         },
         "schema": {
-          "type": "string"
+          "type": "string",
+          "description": "Schema (namespace) the table is in, such as public in PostgreSQL or dbo in SQL Server. Omit it to use the connection's default schema."
         },
         "connectionId": {
-          "type": "string"
+          "type": "string",
+          "description": "QueryMoat connection ID, as get-database-info returns it. Omit it to use this project's database; it is only needed when the project has more than one connection."
         }
       },
       "required": [
         "table"
       ]
+    },
+    "annotations": {
+      "title": "List indexes",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
     }
   },
   {
     "name": "get-foreign-keys",
-    "description": "Lists foreign key relationships for the given table.",
+    "description": "Lists one table's foreign keys: each local column, the table and column it references, and the ON UPDATE / ON DELETE rules when the database reports them. Use it to work out JOIN conditions. get-table-schema returns the same keys together with the columns; call this when you only need the relationships. Keys on hidden columns or to hidden tables are left out. Read-only: it changes nothing.",
     "inputSchema": {
       "type": "object",
       "properties": {
         "table": {
-          "type": "string"
+          "type": "string",
+          "description": "Table name exactly as get-tables lists it, without a schema prefix (use `schema` for that)."
         },
         "schema": {
-          "type": "string"
+          "type": "string",
+          "description": "Schema (namespace) the table is in, such as public in PostgreSQL or dbo in SQL Server. Omit it to use the connection's default schema."
         },
         "connectionId": {
-          "type": "string"
+          "type": "string",
+          "description": "QueryMoat connection ID, as get-database-info returns it. Omit it to use this project's database; it is only needed when the project has more than one connection."
         }
       },
       "required": [
         "table"
       ]
+    },
+    "annotations": {
+      "title": "List foreign keys",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
     }
   },
   {
     "name": "get-table-rows",
-    "description": "Retrieves paginated rows from a table with optional filtering and sorting.",
+    "description": "Returns one page of rows from a table, unfiltered, with the columns, totalCount and hasMore. Use it to look at sample data. To filter, sort, join or aggregate, write SQL with run-query; to find rows by a text value, use search-table. Hidden columns are left out, masked columns come back masked, and a hidden table is refused. Read-only: it changes nothing.",
     "inputSchema": {
       "type": "object",
       "properties": {
         "table": {
-          "type": "string"
+          "type": "string",
+          "description": "Table name exactly as get-tables lists it, without a schema prefix (use `schema` for that)."
         },
         "page": {
           "type": "number",
-          "description": "1-indexed page number (default 1)"
+          "description": "Page to return, counting from 1. Default 1."
         },
         "pageSize": {
           "type": "number",
-          "description": "Page size limit (default 50, max 250)"
+          "description": "Rows per page. Default 50, at most 250 (or the project's lower limit for agents)."
         },
         "schema": {
-          "type": "string"
+          "type": "string",
+          "description": "Schema (namespace) the table is in, such as public in PostgreSQL or dbo in SQL Server. Omit it to use the connection's default schema."
         },
         "connectionId": {
-          "type": "string"
+          "type": "string",
+          "description": "QueryMoat connection ID, as get-database-info returns it. Omit it to use this project's database; it is only needed when the project has more than one connection."
         }
       },
       "required": [
         "table"
       ]
+    },
+    "annotations": {
+      "title": "Read table rows",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
     }
   },
   {
     "name": "search-table",
-    "description": "Searches for records containing a query string across a specific column.",
+    "description": "Finds rows in one table whose `column` contains `query` (SQL LIKE '%query%'), returning up to `limit` rows with the columns and totalCount. PostgreSQL matches case exactly; the other engines usually ignore case. Use it for a quick lookup by a text value; for exact matches, several conditions or sorting, use run-query. Hidden and masked columns cannot be searched. Read-only: it changes nothing.",
     "inputSchema": {
       "type": "object",
       "properties": {
         "table": {
-          "type": "string"
+          "type": "string",
+          "description": "Table name exactly as get-tables lists it, without a schema prefix (use `schema` for that)."
         },
         "column": {
-          "type": "string"
+          "type": "string",
+          "description": "Column to search, as get-table-schema lists it."
         },
         "query": {
-          "type": "string"
+          "type": "string",
+          "description": "Text to find anywhere in the column. % and _ work as LIKE wildcards."
         },
         "limit": {
-          "type": "number"
+          "type": "number",
+          "description": "Most rows to return. Default 25, at most 100."
         },
         "schema": {
-          "type": "string"
+          "type": "string",
+          "description": "Schema (namespace) the table is in, such as public in PostgreSQL or dbo in SQL Server. Omit it to use the connection's default schema."
         },
         "connectionId": {
-          "type": "string"
+          "type": "string",
+          "description": "QueryMoat connection ID, as get-database-info returns it. Omit it to use this project's database; it is only needed when the project has more than one connection."
         }
       },
       "required": [
@@ -194,29 +277,44 @@ export const TOOL_CATALOG_DATA = [
         "column",
         "query"
       ]
+    },
+    "annotations": {
+      "title": "Search table",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
     }
   },
   {
     "name": "run-query",
-    "description": "Executes SQL against the database. Write SQL for the engine named in `engine` (sqlite, postgres, mysql, mariadb or mssql); get-table-schema reports it too. Multi-statement batches and stored procedures return every result set in `resultSets` (the flat `columns`/`rows` are the first set). In read-only mode only SELECT-shaped statements run; INSERT/UPDATE/DELETE/DDL are rejected, and EXEC/CALL runs only when the connection sets \"execPolicy\": \"sandbox\" — then inside a transaction that is always rolled back (`sandboxed: true`). Results are capped (see `truncated`) and long queries are stopped, so prefer WHERE, LIMIT and aggregates.",
+    "description": "Executes SQL against the database. Write SQL for the engine named in `engine` (sqlite, postgres, mysql, mariadb or mssql); get-table-schema reports it too. Multi-statement batches and stored procedures return every result set in `resultSets` (the flat `columns`/`rows` are the first set). In read-only mode only SELECT-shaped statements run; INSERT/UPDATE/DELETE/DDL are rejected, and EXEC/CALL runs only when the connection sets \"execPolicy\": \"sandbox\" — then inside a transaction that is always rolled back (`sandboxed: true`). Results are capped (see `truncated`) and long queries are stopped, so prefer WHERE, LIMIT and aggregates. To change data, use propose-write instead.",
     "inputSchema": {
       "type": "object",
       "properties": {
         "query": {
           "type": "string",
-          "description": "SQL query to execute"
+          "description": "SQL to run, in the dialect of the engine named by get-database-type."
         },
         "params": {
           "type": "array",
-          "description": "Optional query parameters"
+          "description": "Values for the query's placeholders, in order (for example $1 in PostgreSQL, ? in MySQL, MariaDB and SQLite)."
         },
         "connectionId": {
-          "type": "string"
+          "type": "string",
+          "description": "QueryMoat connection ID, as get-database-info returns it. Omit it to use this project's database; it is only needed when the project has more than one connection."
         }
       },
       "required": [
         "query"
       ]
+    },
+    "annotations": {
+      "title": "Run SQL query",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
     }
   },
   {
@@ -234,28 +332,44 @@ export const TOOL_CATALOG_DATA = [
           "description": "Why this change is needed, in one or two sentences for the reviewer"
         },
         "connectionId": {
-          "type": "string"
+          "type": "string",
+          "description": "QueryMoat connection ID, as get-database-info returns it. Omit it to use this project's database; it is only needed when the project has more than one connection."
         }
       },
       "required": [
         "query",
         "reason"
       ]
+    },
+    "annotations": {
+      "title": "Propose a write",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
     }
   },
   {
     "name": "get-proposal",
-    "description": "Returns the status of a write proposed with propose-write: pending, executed (with the rows changed), failed (with the error), rejected by the user, or expired (proposals expire after 15 minutes).",
+    "description": "Returns the status of a write proposed with propose-write: pending, executed (with the rows changed), failed (with the error), rejected by the user, or expired (proposals expire after 15 minutes). Call it after propose-write, and again later while the status is pending. Read-only: checking never approves or runs anything.",
     "inputSchema": {
       "type": "object",
       "properties": {
         "proposalId": {
-          "type": "string"
+          "type": "string",
+          "description": "The proposalId that propose-write returned."
         }
       },
       "required": [
         "proposalId"
       ]
+    },
+    "annotations": {
+      "title": "Check a proposal",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
     }
   }
 ];

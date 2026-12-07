@@ -1,6 +1,6 @@
 {
   "name": "querymoat-mcp",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "mcpName": "com.querymoat/querymoat",
   "description": "Safe database access for AI agents: QueryMoat's stdio MCP server. Read-only by default, with masking and write approval. Needs the QueryMoat extension in VS Code, Cursor or Windsurf.",
   "bin": {
@@ -15,7 +15,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "esbuild src/standalone-server.ts --bundle --platform=node --target=node20 --format=cjs --banner:js='#!/usr/bin/env node' --define:__QUERYMOAT_VERSION__='\"1.0.3\"' --outfile=dist/querymoat-mcp.js",
+    "build": "esbuild src/standalone-server.ts --bundle --platform=node --target=node20 --format=cjs --banner:js='#!/usr/bin/env node' --define:__QUERYMOAT_VERSION__='\"1.0.4\"' --outfile=dist/querymoat-mcp.js",
     "start": "node dist/querymoat-mcp.js"
   },
   "keywords": [

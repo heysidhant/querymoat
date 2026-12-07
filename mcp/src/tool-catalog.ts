@@ -13,6 +13,7 @@ export interface CatalogTool {
   name: string;
   description: string;
   inputSchema: Record<string, unknown>;
+  annotations?: Record<string, unknown>;
 }
 
 export const TOOL_CATALOG: CatalogTool[] = TOOL_CATALOG_DATA as unknown as CatalogTool[];
